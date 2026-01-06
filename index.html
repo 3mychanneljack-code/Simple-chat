@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Chat</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#121212">
+  <style>
+    body { margin:0; font-family:sans-serif; background:#121212; color:#fff; }
+    header { padding:10px; text-align:center; font-weight:bold; }
+    button { padding:10px; margin:10px; width:90%; }
+  </style>
+</head>
+<body>
+  <header>Simple Chat</header>
+  <button onclick="login()">Sign in with Google</button>
+  <button onclick="enableNotifications()">Enable Notifications</button>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getMessaging, getToken } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCufn5lJsYRhTyMpOSJL3o0AjUlGFgBdI8",
+  authDomain: "simple-chat-77c11.firebaseapp.com",
+  projectId: "simple-chat-77c11",
+  messagingSenderId: "986935578746",
+  appId: "1:986935578746:web:fb629c6dda6fd4157bebc3"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const messaging = getMessaging(app);
+
+window.login = async () => {
+  const provider = new GoogleAuthProvider();
+  await signInWithPopup(auth, provider);
+  alert("Signed in");
+};
+
+window.enableNotifications = async () => {
+  const token = await getToken(messaging, {
+    vapidKey: "BGIAwUrLB2Izznj5DHOWPPbDkL2wUNxD95-TxS2fM3opkZeNwoG0gV8sntYX15MDS3Y13u4ZgzZRxzYt4n1JeFs"
+  });
+  alert("Notifications enabled");
+};
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+</script>
+</body>
+</html>
